@@ -6,7 +6,7 @@ of balanced tripartite graphs*, v1.0.0, DOI
 The source revision used is
 [b370f89d4c499f92ef5004d46c3d0de42ac45793](https://github.com/thriller1982/fractional-tripartite-triangles/tree/b370f89d4c499f92ef5004d46c3d0de42ac45793).
 
-The Comparator target is `FractionalTripartite.fractional_decomposition`.
+The first Comparator target is `FractionalTripartite.fractional_decomposition`.
 It uses three Boolean adjacency matrices on `Fin n`; the orientation A → B → C → A
 only selects a unique index for every cross-edge. Local balance makes the bounds
 on the three outgoing degrees bounds on both partite degrees at every vertex.
@@ -27,7 +27,7 @@ lake env lean Audit.lean
 lake comparator --paranoid --config comparator.json
 ```
 
-`Challenge.lean` intentionally has a single statement placeholder; it is not
+`Challenge.lean` contains two theorem placeholders and the three threshold definitions. It is never
 imported by the solution. Neither creating a local Comparator configuration nor
 running it submits anything to Palomar or modifies the original repository.
 
@@ -44,8 +44,11 @@ Then 3q+2 > c(4q+4). Thus `arbitrarily_large_obstructions` rules out
 each smaller constant. Together with `endpoint_sufficient`, this proves
 `fractional_threshold_eq` for the infimum defined in the paper.
 
-Comparator targets the original upper bound. Lean audits the sharpness and
-threshold declarations separately. The literature transfer
+Comparator also targets `fractional_threshold_eq`. Its solution module
+`Threshold` publicly imports `Solution`. The challenge independently declares
+`SufficientAt`, `sufficientConstants` and `fractionalThreshold`, and the
+configuration lists all three definitions for comparison. The proof modules
+contain no placeholders. Lean audits seven declarations. The literature transfer
 to asymptotic integral decompositions and Latin-square completion is not
 formalized here.
 

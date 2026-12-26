@@ -21,13 +21,13 @@ sources:
     type: "preprint"
     location: "https://doi.org/10.5281/zenodo.25649775"
     relationship: "formalizes"
-    note: "Version 1.0.0; main exact fractional decomposition theorem."
+    note: "Version 1.0.0; exact fractional decomposition theorem and threshold equality."
     license: "CC-BY-4.0"
 related_formalizations: []
 status:
   scope: >-
     Exact fractional upper bound for every part size
-    and no epsilon, with a formalized sharpness family and exact asymptotic fractional threshold. The integer transfer is not included. The placeholder in the independent Challenge module is excluded from the proof count.
+    and no epsilon, with a formalized sharpness family and exact asymptotic fractional threshold. The integer transfer is not included. The two placeholders in the independent Challenge module are excluded from the proof count.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -43,7 +43,7 @@ automation:
         hardware: "Cloud Linux."
       prompting_notes: "Formalize the supplied preprint to the Palomar standard."
   spend_usd: "Not tracked."
-  notes: "Agent-authored Lean formalization; the source preprint has its own AI disclosure."
+  notes: "ChatGPT produced the initial formalization and OpenAI Codex added the threshold proof and checks; the source preprint has its own AI disclosure."
 fidelity:
   divergences: >-
     Finite labeled parts and Boolean relations replace set-theoretic graph notation;

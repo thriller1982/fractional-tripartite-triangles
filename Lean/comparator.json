@@ -1,10 +1,15 @@
 {
   "challenge_module": "Challenge",
-  "solution_module": "Solution",
+  "solution_module": "Threshold",
   "theorem_names": [
-    "FractionalTripartite.fractional_decomposition"
+    "FractionalTripartite.fractional_decomposition",
+    "FractionalTripartite.fractional_threshold_eq"
   ],
-  "definition_names": [],
+  "definition_names": [
+    "FractionalTripartite.SufficientAt",
+    "FractionalTripartite.sufficientConstants",
+    "FractionalTripartite.fractionalThreshold"
+  ],
   "permitted_axioms": [
     "propext",
     "Quot.sound",

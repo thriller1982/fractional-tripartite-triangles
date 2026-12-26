@@ -1,6 +1,6 @@
 # Verification record
 
-## Checks reported by the original cloud environment
+## Historical checks of the original upper bound
 
 - Lean 4.37.0 (commit `8ace68f13a4e75a6379035dc8cb6366221ca8c1d`).
 - Mathlib v4.37.0 (commit `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`).
@@ -21,6 +21,6 @@ successfully and the independent `con-ron` checker accepted 19,855
 exported declarations. The sources in this bundle do not rely on
 `native_decide` or any custom axiom.
 
-## Branch checks
+## Version 1.2.0
 
-[Lean verification](../.github/workflows/verify.yml) builds the challenge, solution, sharpness and threshold modules and checks seven axiom lists. [Full preflight](../.github/workflows/palomar-preflight.yml) runs the Palomar pipeline on the main theorem in the maintainer's repository. It does not submit a registry entry. The v1.1.0 release report predates the threshold module. For local reproduction follow the [build instructions](README.md).
+[Lean verification](../.github/workflows/verify.yml) builds the challenge, solution, sharpness and threshold modules and checks seven axiom lists. [Full preflight](../.github/workflows/palomar-preflight.yml) runs the Palomar pipeline on both theorems and the three threshold definitions in the maintainer's repository. It does not submit a registry entry. The two placeholders in Challenge are isolated from the proofs. The verification report attached to v1.2.0 links to the runs for this commit. For local reproduction follow the [build instructions](README.md).

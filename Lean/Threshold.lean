@@ -2,8 +2,8 @@ module
 
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Data.Fintype.BigOperators
+public import Solution
 import Mathlib.Tactic
-import Solution
 import Tripartite.Sharpness
 
 open scoped BigOperators
