@@ -22,9 +22,9 @@ Local balance makes it enough to test the three outgoing degrees. -/
           ∑ a, (if AB a b then 1 else 0 : ℕ)) →
     (∀ z, (∑ a, (if CA z a then 1 else 0 : ℕ)) =
           ∑ b, (if BC b z then 1 else 0 : ℕ)) →
-    (∀ a, c * n ≤ ((∑ b, (if AB a b then 1 else 0 : ℕ)) : ℝ)) →
-    (∀ b, c * n ≤ ((∑ z, (if BC b z then 1 else 0 : ℕ)) : ℝ)) →
-    (∀ z, c * n ≤ ((∑ a, (if CA z a then 1 else 0 : ℕ)) : ℝ)) →
+    (∀ a, c * n ≤ (Nat.cast (R := ℝ) (∑ b, (if AB a b then 1 else 0 : ℕ)))) →
+    (∀ b, c * n ≤ (Nat.cast (R := ℝ) (∑ z, (if BC b z then 1 else 0 : ℕ)))) →
+    (∀ z, c * n ≤ (Nat.cast (R := ℝ) (∑ a, (if CA z a then 1 else 0 : ℕ)))) →
     ∃ w : Fin n → Fin n → Fin n → ℝ,
       (∀ a b z, 0 ≤ w a b z) ∧
       (∀ a b z, (! (AB a b && BC b z && CA z a)) = true → w a b z = 0) ∧
@@ -60,7 +60,7 @@ private theorem half_fails (q : ℕ) (c : ℝ)
     exact (e.symm.sum_comp (fun b => if halfEdge b (e.symm x) then (1 : ℕ) else 0)).trans
       (half_regular q (e.symm x)).2
   have bal := fun x => (row x).trans (col x).symm
-  have deg (x) : c * (↑(4*q+4 : ℕ) : ℝ) ≤ ((∑ y, (if R x y then 1 else 0 : ℕ)) : ℝ) := by
+  have deg (x) : c * (↑(4*q+4 : ℕ) : ℝ) ≤ (Nat.cast (R := ℝ) (∑ y, (if R x y then 1 else 0 : ℕ))) := by
     rw [row]
     exact hd
   intro h
