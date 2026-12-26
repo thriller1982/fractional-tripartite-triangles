@@ -21,6 +21,6 @@ successfully and the independent `con-ron` checker accepted 19,855
 exported declarations. The sources in this bundle do not rely on
 `native_decide` or any custom axiom.
 
-## Release checks
+## Branch checks
 
-[Lean verification](../.github/workflows/verify.yml) builds the challenge, solution and sharpness modules and checks the four axiom lists. [Full preflight](../.github/workflows/palomar-preflight.yml) runs the Palomar pipeline on the main theorem in the maintainer's repository. It does not submit a registry entry. See the release assets for the run links and results. For local reproduction follow the [build instructions](README.md).
+[Lean verification](../.github/workflows/verify.yml) builds the challenge, solution, sharpness and threshold modules and checks seven axiom lists. [Full preflight](../.github/workflows/palomar-preflight.yml) runs the Palomar pipeline on the main theorem in the maintainer's repository. It does not submit a registry entry. The v1.1.0 release report predates the threshold module. For local reproduction follow the [build instructions](README.md).

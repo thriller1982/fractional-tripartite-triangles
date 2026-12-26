@@ -22,7 +22,7 @@ Comparator. From this directory:
 
 ```sh
 lake exe cache get
-lake build Challenge Solution Tripartite.Sharpness
+lake build Challenge Solution Tripartite.Sharpness Threshold
 lake env lean Audit.lean
 lake comparator --paranoid --config comparator.json
 ```
@@ -38,8 +38,14 @@ running it submits anything to Palomar or modifies the original repository.
 (4q+4), local degree (3q+2), and nonexistence of fractional decomposition,
 respectively. The limiting ratio is (3/4). This uses an equivalent indexing
 of the construction in the paper (the paper's parameter is (q+1)).
-The main Comparator entry covers the upper bound; the sharpness declarations
-are included and audited as supplementary theorems. The literature transfer
+[Threshold.lean](Threshold.lean) reindexes the obstruction on `Fin (4*q+4)`.
+For any real c < 3/4 and any cutoff N, choose q ≥ N with (3−4c)(q+1) > 1.
+Then 3q+2 > c(4q+4). Thus `arbitrarily_large_obstructions` rules out
+each smaller constant. Together with `endpoint_sufficient`, this proves
+`fractional_threshold_eq` for the infimum defined in the paper.
+
+Comparator targets the original upper bound. Lean audits the sharpness and
+threshold declarations separately. The literature transfer
 to asymptotic integral decompositions and Latin-square completion is not
 formalized here.
 

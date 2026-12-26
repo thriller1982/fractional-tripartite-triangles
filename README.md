@@ -15,11 +15,13 @@ The [original preprint](https://doi.org/10.5281/zenodo.25649775) and LaTeX sourc
 - [Solution.lean](Lean/Solution.lean) proves `FractionalTripartite.fractional_decomposition` at the non-strict bound for every part size.
 - [Sharpness.lean](Lean/Tripartite/Sharpness.lean) proves the size, regularity and obstruction for a family with part size 4q+4 and degree 3q+2. The ratios approach 3/4 from below.
 
-The formalization covers the fractional theorem and the obstruction family. The limiting argument, integral transfer and Latin-square corollary are outside its scope.
+## Exact fractional threshold
+
+This branch extends v1.1.0. [Threshold.lean](Lean/Threshold.lean) defines the threshold as the infimum of the constants that suffice for all sufficiently large part sizes. It proves `fractional_threshold_eq` by combining the endpoint result with counterexamples beyond every size cutoff for each smaller constant. The integral transfer and Latin-square corollary remain outside the formalization.
 
 [Build instructions](Lean/README.md) · [Lean verification](https://github.com/thriller1982/fractional-tripartite-triangles/actions/workflows/verify.yml) · [Palomar preflight](https://github.com/thriller1982/fractional-tripartite-triangles/actions/workflows/palomar-preflight.yml)
 
-Every push and pull request checks the release files, builds the Lean modules and audits four declarations. The full preflight checks the main theorem on the release branch or by manual dispatch. It does not register the project with Palomar.
+Every push and pull request checks the release files, builds the Lean modules and audits seven declarations. The full preflight checks the main theorem on the release branch or by manual dispatch. It does not register the project with Palomar.
 
 ## Rebuild
 

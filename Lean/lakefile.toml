@@ -1,6 +1,6 @@
 name = "fractional-tripartite-triangles"
 version = "0.1.0"
-defaultTargets = ["Solution", "Tripartite"]
+defaultTargets = ["Solution", "Tripartite", "Threshold"]
 
 [[require]]
 name = "mathlib"
@@ -16,3 +16,6 @@ name = "Challenge"
 
 [[lean_lib]]
 name = "Solution"
+
+[[lean_lib]]
+name = "Threshold"

@@ -5,7 +5,8 @@ import sys
 
 root = Path(__file__).resolve().parents[1]
 lean = root / "Lean"
-names = {"fractional_decomposition", "half_partSize", "half_regular", "half_obstruction"}
+names = {"fractional_decomposition", "half_partSize", "half_regular", "half_obstruction",
+         "endpoint_sufficient", "arbitrarily_large_obstructions", "fractional_threshold_eq"}
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -44,7 +45,7 @@ def check_axioms(path):
         extra = {a.strip() for a in axioms.split(",")} - allowed
         if extra:
             raise SystemExit(f"{name} uses unexpected axioms {extra}")
-    print("All four axiom reports passed")
+    print(f"All {len(names)} axiom reports passed")
 
 
 if __name__ == "__main__":

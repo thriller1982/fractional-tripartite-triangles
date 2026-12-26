@@ -27,7 +27,7 @@ related_formalizations: []
 status:
   scope: >-
     Exact fractional upper bound for every part size
-    and no epsilon, with a separate formalized sharpness family. The integer transfer is not included. The placeholder in the independent Challenge module is excluded from the proof count.
+    and no epsilon, with a formalized sharpness family and exact asymptotic fractional threshold. The integer transfer is not included. The placeholder in the independent Challenge module is excluded from the proof count.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -60,4 +60,9 @@ alignment:
       module: "Solution"
       status: "proved"
       note: "Edge loads are one on present edges and zero on absent edges."
+    - source: "Threshold"
+      lean: "FractionalTripartite.fractional_threshold_eq"
+      module: "Threshold"
+      status: "proved"
+      note: "The infimum of all eventually sufficient real constants is 3/4."
 acknowledgements: "Lean, Mathlib, and the Palomar tooling."

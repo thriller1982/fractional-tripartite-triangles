@@ -1,9 +1,13 @@
 module
 
 import Solution
+import Threshold
 import Tripartite.Sharpness
 
 #print axioms FractionalTripartite.fractional_decomposition
 #print axioms FractionalTripartite.half_partSize
 #print axioms FractionalTripartite.half_regular
 #print axioms FractionalTripartite.half_obstruction
+#print axioms FractionalTripartite.endpoint_sufficient
+#print axioms FractionalTripartite.arbitrarily_large_obstructions
+#print axioms FractionalTripartite.fractional_threshold_eq

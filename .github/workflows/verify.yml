@@ -28,12 +28,13 @@ jobs:
           use-mathlib-cache: "true"
           use-github-cache: "false"
           build: "true"
-          build-args: "Challenge Solution Tripartite.Sharpness"
-      - name: Recheck the solution and audit four declarations
+          build-args: "Challenge Solution Tripartite.Sharpness Threshold"
+      - name: Recheck the solution and audit seven declarations
         shell: bash
         working-directory: Lean
         run: |
           set -euo pipefail
           lake env lean -DwarningAsError=true Solution.lean
+          lake env lean -DwarningAsError=true Threshold.lean
           lake env lean Audit.lean | tee "$RUNNER_TEMP/axioms.txt"
           python3 ../verification/check.py "$RUNNER_TEMP/axioms.txt"
