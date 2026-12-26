@@ -1,0 +1,63 @@
+version: "v0.4"
+project:
+  name: "Fractional triangle decompositions of balanced tripartite graphs"
+  description: >-
+    A balanced tripartite graph with n vertices per part, equal degrees
+    into the other two parts at each vertex, and minimum partite degree
+    at least 3n/4 has a fractional triangle decomposition.
+  authors:
+    - "Qingyong Liu"
+  license: "CC-BY-4.0"
+  responsible_maintainers:
+    - "Qingyong Liu"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C70", "05B15"]
+sources:
+  - title: "Fractional triangle decompositions of balanced tripartite graphs"
+    authors:
+      - "Qingyong Liu"
+    id: "10.5281/zenodo.25649775"
+    type: "preprint"
+    location: "https://doi.org/10.5281/zenodo.25649775"
+    relationship: "formalizes"
+    note: "Version 1.0.0; main exact fractional decomposition theorem."
+    license: "CC-BY-4.0"
+related_formalizations: []
+status:
+  scope: >-
+    Exact fractional upper bound for every part size
+    and no epsilon, with a separate formalized sharpness family. The integer transfer is not included. The placeholder in the independent Challenge module is excluded from the proof count.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+automation:
+  methods:
+    - method: "agent"
+      models: []
+      framework: "OpenAI ChatGPT"
+      tool_setup: "Cloud Linux, Lean 4 and pinned Mathlib; Lean proof tactics."
+      cost:
+        wall_time: "Not tracked."
+        spend_usd: "Not tracked."
+        hardware: "Cloud Linux."
+      prompting_notes: "Formalize the supplied preprint to the Palomar standard."
+  spend_usd: "Not tracked."
+  notes: "Agent-authored Lean formalization; the source preprint has its own AI disclosure."
+fidelity:
+  divergences: >-
+    Finite labeled parts and Boolean relations replace set-theoretic graph notation;
+    this also permits the trivial case n = 0.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Lean build, statement comparison, standard-axiom audit, and direct independent kernel check. No external or registry review."
+alignment:
+  namespace: "FractionalTripartite"
+  statements:
+    - source: "Main theorem under Result and consequences"
+      lean: "FractionalTripartite.fractional_decomposition"
+      module: "Solution"
+      status: "proved"
+      note: "Edge loads are one on present edges and zero on absent edges."
+acknowledgements: "Lean, Mathlib, and the Palomar tooling."

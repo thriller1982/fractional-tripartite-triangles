@@ -1,6 +1,6 @@
 # Fractional triangle decompositions of balanced tripartite graphs
 
-**Qingyong Liu** · [ORCID 0009-0005-9968-512X](https://orcid.org/0009-0005-9968-512X) · Preprint v1.0.0 · 26 December 2026
+**Qingyong Liu** · [ORCID 0009-0005-9968-512X](https://orcid.org/0009-0005-9968-512X) · [Version 1.1.0](https://doi.org/10.5281/zenodo.25653957) · 26 December 2026
 
 [Read the paper (PDF)](fractional-tripartite-triangles.pdf) · [LaTeX source](fractional-tripartite-triangles.tex)
 
@@ -8,12 +8,25 @@ For every positive integer n, suppose each vertex in a balanced tripartite graph
 
 The proof optimizes a linear functional with a quartic penalty over nonnegative circulations. The transfer theorem of Barber, Kühn, Lo, Osthus and Taylor then yields the asymptotic Daykin–Häggkvist conjecture. The integral conclusion requires positive slack.
 
+## Lean 4 formalization
+
+The [original preprint](https://doi.org/10.5281/zenodo.25649775) and LaTeX source are unchanged. Version 1.1.0 adds the following machine-checked results.
+
+- [Solution.lean](Lean/Solution.lean) proves `FractionalTripartite.fractional_decomposition` at the non-strict bound for every part size.
+- [Sharpness.lean](Lean/Tripartite/Sharpness.lean) proves the size, regularity and obstruction for a family with part size 4q+4 and degree 3q+2. The ratios approach 3/4 from below.
+
+The formalization covers the fractional theorem and the obstruction family. The limiting argument, integral transfer and Latin-square corollary are outside its scope.
+
+[Build instructions](Lean/README.md) · [Lean verification](https://github.com/thriller1982/fractional-tripartite-triangles/actions/workflows/verify.yml) · [Palomar preflight](https://github.com/thriller1982/fractional-tripartite-triangles/actions/workflows/palomar-preflight.yml)
+
+Every push and pull request checks the release files, builds the Lean modules and audits four declarations. The full preflight checks the main theorem on the release branch or by manual dispatch. It does not register the project with Palomar.
+
 ## Rebuild
 
 Run `pdflatex fractional-tripartite-triangles.tex` twice to resolve references.
 
 ## Provenance and license
 
-OpenAI Codex (GPT-6.3 Astra) developed the proof and drafted the manuscript in response to the author's problem statement. AI tools also assisted with internal checks and release preparation. This preprint has not undergone external peer review.
+OpenAI Codex (GPT-6.3 Astra) developed the proof and drafted the manuscript in response to the author's problem statement. A ChatGPT agent produced the Lean formalization. AI tools also assisted with internal checks and release preparation. This preprint has not undergone external peer review.
 
-© 2026 Qingyong Liu. The manuscript, source and documentation are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+© 2026 Qingyong Liu. The manuscript, original Lean code and documentation are licensed under [CC BY 4.0](LICENSE). External dependencies retain their own licenses.
