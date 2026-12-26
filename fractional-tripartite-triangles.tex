@@ -1,0 +1,310 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=28mm,vmargin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+
+\newtheorem*{theorem}{Theorem}
+\newtheorem*{lemma}{Lemma}
+\newcommand{\T}{\mathcal T}
+\newcommand{\out}{\operatorname{out}}
+\newcommand{\inn}{\operatorname{in}}
+\setlength{\parindent}{1.3em}
+\raggedbottom
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks,pdfauthor={Qingyong Liu},pdftitle={Fractional triangle decompositions of balanced tripartite graphs}]{hyperref}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Fractional triangle decompositions of\\[3pt]balanced tripartite graphs\par}
+\medskip
+{\large Qingyong Liu}\\[3pt]
+\small \href{https://orcid.org/0009-0005-9968-512X}{ORCID 0009-0005-9968-512X}
+\quad Preprint v1.0.0 \quad 26 December 2026
+\end{center}
+\begin{abstract}
+We prove that every triangle-divisible balanced tripartite graph with
+\(n\) vertices per part and minimum partite degree at least \(3n/4\)
+admits a fractional triangle decomposition. The bound is sharp and holds
+for every \(n\). We maximize a linear functional with a quartic penalty
+over nonnegative circulations. A scalar inequality then supplies a
+feasible direction that certifies the dual bound.
+\end{abstract}
+\section*{Result and consequences}
+A fractional triangle decomposition assigns nonnegative weights to
+triangles so that each edge receives total weight one. We write
+\(\hat\delta(G)\) for the smallest degree from a vertex into another
+part. In this setting, triangle divisibility means that the two degrees
+at each vertex agree. He and Cheng~\cite{HC} proved sufficiency of
+\(4n/5\), and Allsop et al.~\cite[Theorem 1.3]{ABLP} obtained a bound
+below \(0.769n\). We reach the sharp endpoint.
+\begin{theorem}
+Let \(n\) be a positive integer, and let \(G\) be a spanning subgraph of
+\(K_{n,n,n}\) with vertex classes \(V_1,V_2,V_3\). Suppose that every
+vertex \(v\) has the same number \(D_v\) of neighbours in each of the
+other two classes, and that \(D_v\ge 3n/4\) for every \(v\).
+Then there are weights \(\phi_T\ge 0\) on the triangles \(T\) of \(G\)
+such that
+\[
+  \sum_{T\ni e}\phi_T=1 \qquad\text{for every edge }e\text{ of }G.
+\]
+\end{theorem}
+
+\noindent\textbf{Sharpness.}
+For \(n=4q\), split each part into two halves of size \(2q\).
+Between each pair of parts include all edges joining opposite halves
+and a \((q-1)\)-regular bipartite graph between each pair of corresponding
+halves (take \(q-1\) disjoint perfect matchings). Then \(D_v=3q-1\).
+Every triangle uses at least one edge joining corresponding halves,
+but these edges constitute only \((q-1)/(3q-1)<1/3\) of all edges.
+A fractional decomposition would have total triangle weight \(|E|/3\),
+which exceeds the number of such edges. This is the standard two-half
+obstruction, cf.~\cite[Section 5]{ABLP}.
+
+\medskip
+\noindent\textbf{Integral decompositions and Latin squares.}
+By Barber et al.~\cite[Corollary 1.6]{BKLOT}, for every fixed
+\(0<\varepsilon<1/4\) and all sufficiently large \(n\), the hypotheses
+above with \(D_v\ge (3/4+\varepsilon)n\) imply an edge partition into
+triangles. In particular, a partial Latin square with at most
+\((1/4-\varepsilon)n\) entries in each row, in each column and of each
+symbol can be completed. Indeed, take rows, columns and symbols as the
+three parts and remove the edge-disjoint triangles of the filled cells
+from \(K_{n,n,n}\). The remaining graph meets the strengthened degree
+condition, and its triangle partition fills the empty cells. This gives
+the asymptotic form of the Daykin--H\"aggkvist conjecture.
+
+\newpage
+\section*{The circulation method}
+Orient all edges cyclically from \(V_1\) to \(V_2\), from \(V_2\) to
+\(V_3\), and from \(V_3\) to \(V_1\). Thus every triangle is a directed
+cycle, and the indegree and outdegree of \(v\) both equal \(D_v\).
+Write \(V=V(G)\), \(E=E(G)\), and let \(\T\) be the family of triangles
+of \(G\). In sums over \(E\), the notation \(uv\) lists the tail first
+and counts each edge once.
+
+We will optimize over nonnegative circulations on this directed graph.
+Our main step constructs a perturbation by subtracting a weighted sum
+of directed triangles from the constant circulation of value \(2\).
+The lemma below will ensure that the perturbation is nonnegative on
+every edge where the optimizing circulation vanishes.
+
+\begin{lemma}
+Let \(a,b\ge 0\) with \(a+b>0\). There are positive numbers
+\(\alpha,\beta\) such that
+\[
+  \frac{a}{\alpha}+\frac{b}{\beta}\le 2
+\]
+and, for every \(t\ge 0\),
+\[
+  \frac{3(a^2+t^2)}{2(a^3+b^3+t^3)}\le \frac{1}{\alpha},
+  \qquad
+  \frac{3(b^2+t^2)}{2(a^3+b^3+t^3)}\le \frac{1}{\beta}.
+\]
+\end{lemma}
+
+\begin{proof}
+Choose \(\alpha,\beta>0\) to satisfy
+\[
+  \alpha^3+3a^2\alpha=2(a^3+b^3)=\beta^3+3b^2\beta.
+\]
+Each equation has a unique positive solution by strict monotonicity.
+The first bound involving \(t\) follows from
+\[
+  2(a^3+b^3+t^3)-3\alpha(a^2+t^2)=(t-\alpha)^2(2t+\alpha)\ge 0,
+\]
+and the second follows by interchanging \(a,\alpha\) with \(b,\beta\).
+
+Set \(p=a/\alpha\), \(q=b/\beta\), and \(A(s)=2s^3/(1+3s^2)\).
+The defining equations give
+\[
+  A(p)=\frac{a^3}{a^3+b^3},\qquad
+  A(q)=\frac{b^3}{a^3+b^3}.
+\]
+The function \(A\) is strictly increasing on \([0,\infty)\), since
+\(A'(s)=6s^2(1+s^2)/(1+3s^2)^2\). In particular \(p<2\) as \(A(2)>1\).
+Now
+\[
+  A(p)+A(2-p)-1
+    =\frac{3(p-1)^4}{(1+3p^2)(1+3(2-p)^2)}\ge 0.
+\]
+Hence \(A(2-p)\ge 1-A(p)=A(q)\), so \(p+q\le 2\).
+\end{proof}
+
+\newpage
+\begin{proof}[Proof of the theorem]
+We first show that it suffices to prove that every real edge
+weighting \(c=(c_e)_{e\in E}\) satisfies
+\begin{equation}
+  \sum_{e\in T}c_e\le 0\quad(T\in\T)
+  \quad\Longrightarrow\quad
+  \sum_{e\in E}c_e\le 0.
+  \label{eq:dual}
+\end{equation}
+Indeed, among all nonnegative triangle weights \(\phi_T\), minimize
+\[
+  \sum_{e\in E}(1-y_e)^2,\qquad y_e=\sum_{T\ni e}\phi_T.
+\]
+A minimum exists because \(\sum_e y_e=3\sum_T\phi_T\), so bounded
+objective values force all the nonnegative weights to be bounded.
+At a minimizer put \(c_e=1-y_e\). The derivative with respect to
+\(\phi_T\) is \(-2\sum_{e\in T}c_e\). It is nonnegative since we may
+increase \(\phi_T\), and it vanishes if \(\phi_T>0\) since we may then
+also decrease \(\phi_T\).
+Consequently
+\[
+  \sum_e y_ec_e=\sum_{T\in\T}\phi_T\sum_{e\in T}c_e=0,
+  \qquad
+  \sum_e c_e=\sum_e(1-y_e)c_e=\sum_e c_e^2.
+\]
+Thus \eqref{eq:dual} forces \(c=0\), giving the required weights.
+
+\medskip
+\noindent
+\textbf{The optimizing circulation.}
+Fix \(c\) satisfying the hypothesis of \eqref{eq:dual}.
+For a real edge weighting \(x\), write
+\[
+  \out_v(x)=\sum_{vw\in E}x_{vw},
+  \qquad
+  \inn_v(x)=\sum_{uv\in E}x_{uv}.
+\]
+Call \(x\) a circulation if these two sums agree at each vertex.
+Over all nonnegative circulations, maximize
+\[
+  F(x)=\sum_{e\in E} c_ex_e-\frac14\sum_{v\in V}\out_v(x)^4.
+\]
+This maximum is attained. The feasible set is closed and contains zero.
+If \(S=\sum_e x_e\), some vertex has outgoing sum at least \(S/(3n)\).
+Thus \(F(x)\le S\max_e|c_e|-\tfrac14(S/(3n))^4\), which tends to
+\(-\infty\) as \(S\) tends to infinity.
+
+Fix a maximizer \(x\) and write \(d_v=\out_v(x)=\inn_v(x)\).
+We seek a feasible direction in which the derivative of the linear
+term is at least \(2\sum_e c_e\) and the derivative of the quartic
+penalty is nonpositive. Subtracting a nonnegative combination of
+triangle circulations from the constant circulation of value \(2\)
+ensures the first inequality by the hypothesis on \(c\). To obtain
+the second, we use the factors \(d_v^3\) that arise on differentiating
+the penalty.
+
+For each \(T\in\T\), define
+\begin{equation}
+  w_T=\frac32\,
+  \frac{\displaystyle\sum_{uv\in T}x_{uv}(d_u^2+d_v^2)}
+       {\displaystyle\sum_{v\in T}d_v^3},
+  \label{eq:weight}
+\end{equation}
+with \(w_T=0\) if the denominator is zero. In that case every edge of
+\(T\) has weight zero under \(x\), so the numerator is zero as well.
+Define the edge and vertex sums of these weights by
+\[
+  L_e=\sum_{T\ni e}w_T,\qquad K_v=\sum_{T\ni v}w_T.
+\]
+Each triangle through \(v\) uses exactly one incoming and one outgoing
+edge at \(v\). Hence \(\out_v(L)=\inn_v(L)=K_v\).
+
+\newpage
+\noindent
+\textbf{A feasible direction.}
+We claim that \(L_{uv}\le 2\) whenever \(x_{uv}=0\).
+If \(d_u=d_v=0\), every triangle through \(uv\) has all three edge
+weights zero under \(x\), so \(L_{uv}=0\).
+Otherwise apply the lemma with \(a=d_v\) and \(b=d_u\).
+For each triangle \(u\to v\to z\to u\), take \(t=d_z\) in the lemma.
+Since the term of \(uv\) vanishes in \eqref{eq:weight}, we obtain
+\[
+  w_{uvz}\le \frac{x_{vz}}{\alpha}+\frac{x_{zu}}{\beta}.
+\]
+Summing over the common neighbours \(z\) of \(u\) and \(v\), and using
+the nonnegativity of \(x\), yields
+\[
+  L_{uv}\le \frac{\out_v(x)}{\alpha}+\frac{\inn_u(x)}{\beta}
+           =\frac{d_v}{\alpha}+\frac{d_u}{\beta}\le 2.
+\]
+It follows that \(r_e=2-L_e\) defines a circulation with \(r_e\ge 0\)
+wherever \(x_e=0\). In particular \(x+s r\) is a nonnegative circulation
+for all sufficiently small \(s>0\), since every edge with \(r_e<0\)
+has \(x_e>0\) and there are only finitely many edges.
+
+\medskip
+\noindent
+\textbf{The degree estimate.}
+For \(uv\in E\), let \(k_{uv}\) be the number of triangles containing
+\(uv\). The two neighbourhoods in the third class have sizes \(D_u\)
+and \(D_v\), so
+\[
+  k_{uv}\ge D_u+D_v-n\ge D_u-\frac n4\ge\frac23D_u .
+\]
+The same bound holds with \(D_v\) in place of \(D_u\).
+The denominator in \eqref{eq:weight} cancels when we sum against the
+cubic factors from the derivative of \(F\). We get
+\begin{align*}
+  \sum_{v\in V}d_v^3 K_v
+    &=\sum_{T\in\T}w_T\sum_{v\in T}d_v^3\\
+    &=\frac32\sum_{uv\in E} k_{uv}x_{uv}(d_u^2+d_v^2)\\
+    &\ge\sum_{uv\in E}x_{uv}(D_u d_u^2+D_v d_v^2)\\
+    &=2\sum_{v\in V}D_v d_v^3 .
+\end{align*}
+The last equality uses both circulation sums at each vertex.
+
+\medskip
+\noindent
+\textbf{Optimality.}
+Keep \(r\) fixed as \(s\) varies. Since \(\out_v(r)=2D_v-K_v\),
+maximality of \(x\) and feasibility for small \(s>0\) give
+\begin{align*}
+  0
+  &\ge \left.\frac{d}{ds}F(x+s r)\right|_{s=0}\\
+  &=2\sum_{e\in E}c_e
+       -\sum_{T\in\T}w_T\sum_{e\in T}c_e
+       -\sum_{v\in V} d_v^3(2D_v-K_v)\\
+  &\ge 2\sum_{e\in E}c_e .
+\end{align*}
+Here the triangle sums of \(c\) are nonpositive, all \(w_T\) are
+nonnegative, and the degree estimate controls the last term.
+This proves \eqref{eq:dual} and completes the proof.
+\end{proof}
+
+\newpage
+\section*{Threshold}
+Let \(\hat\delta_f^*\) be the infimum of the constants \(c\) for which
+every sufficiently large triangle-divisible balanced tripartite graph
+with \(n\) vertices per part and \(\hat\delta(G)\ge cn\) has a
+fractional triangle decomposition. The theorem gives the upper bound
+with no restriction on \(n\). The examples on the first page have
+minimum partite degree ratio \(3/4-1/n\) for arbitrarily large \(n\).
+Consequently
+\[
+  \boxed{\hat\delta_f^*=3/4.}
+\]
+The same asymptotic threshold holds for integral decompositions by
+\cite[Corollary 1.6]{BKLOT}, since an integral decomposition is also
+fractional. The transfer requires positive slack and gives no integral
+conclusion at equality.
+
+\begin{thebibliography}{9}
+\bibitem{ABLP}
+J. Allsop, C. Bowtell, T. Lesgourgues and K. Petrova.
+Improved bounds on completion of partial Latin squares.
+\href{https://arxiv.org/abs/2609.37877}{arXiv:2609.37877} (2026).
+\bibitem{BKLOT}
+B. Barber, D. K\"uhn, A. Lo, D. Osthus and A. Taylor.
+Clique decompositions of multipartite graphs and completion of Latin squares.
+\emph{Journal of Combinatorial Theory, Series A} \textbf{151} (2017), 146--201.
+\href{https://arxiv.org/abs/1603.01043}{arXiv:1603.01043}.
+\bibitem{HC}
+H. He and G. Cheng.
+Fractional triangle decompositions at partite minimum degree \(4n/5\).
+\href{https://arxiv.org/abs/2609.31758}{arXiv:2609.31758} (2026).
+\end{thebibliography}
+
+\section*{Research disclosure}
+The author posed the problem to OpenAI Codex (GPT-6.3 Astra).
+The system developed the proof and drafted the manuscript. AI tools
+also assisted with internal checks and preparation of this preprint.
+The manuscript has not undergone external peer review.
+
+\medskip
+\noindent\small\copyright\ 2026 Qingyong Liu.
+\href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0).}
+\end{document}
