@@ -20,10 +20,9 @@ def check_sources():
             raise SystemExit(f"Original {ext} changed")
     config = json.loads((lean / "comparator.json").read_text(encoding="utf-8"))
     targets = {"fractional_decomposition": "Solution", "fractional_threshold_eq": "Threshold"}
-    definitions = ["SufficientAt", "sufficientConstants", "fractionalThreshold"]
     if (config["challenge_module"] != "Challenge" or config["solution_module"] != "Threshold"
             or config["theorem_names"] != ["FractionalTripartite." + n for n in targets]
-            or config["definition_names"] != ["FractionalTripartite." + n for n in definitions]
+            or config["definition_names"] != []
             or set(config["permitted_axioms"]) != allowed):
         raise SystemExit("Unexpected Comparator targets or axiom policy")
     challenge = (lean / "Challenge.lean").read_text(encoding="utf-8")
@@ -36,6 +35,7 @@ def check_sources():
         if matches[0] + "\n  sorry\n" not in challenge:
             raise SystemExit(f"Missing isolated placeholder for {theorem}")
     threshold = (lean / "Threshold.lean").read_text(encoding="utf-8")
+    # Fixed definitions belong to the statement. Comparator reserves definition_names for holes.
     block = r"@\[expose\] public def SufficientAt\b.*?public def fractionalThreshold[^\n]*"
     bodies = re.findall(block, challenge, re.S)
     if len(bodies) != 1 or bodies != re.findall(block, threshold, re.S):

@@ -21,7 +21,7 @@ Version 1.2.0 proves that the exact fractional threshold is **3/4**. [Threshold.
 
 [Build instructions](Lean/README.md) · [Lean verification](https://github.com/thriller1982/fractional-tripartite-triangles/actions/workflows/verify.yml) · [Palomar preflight](https://github.com/thriller1982/fractional-tripartite-triangles/actions/workflows/palomar-preflight.yml)
 
-Every push and pull request checks the release files, builds the Lean modules and audits seven declarations. The full preflight checks the upper bound, threshold equality and three threshold definitions on the release branch or by manual dispatch. It does not register the project with Palomar.
+Every push and pull request checks the release files, builds the Lean modules and audits seven declarations. CI compares the three threshold definitions between the challenge and proof. The full preflight checks both theorem statements and their proofs on the release branch or by manual dispatch. It does not register the project with Palomar.
 
 ## Rebuild
 

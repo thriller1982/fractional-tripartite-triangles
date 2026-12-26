@@ -46,8 +46,9 @@ each smaller constant. Together with `endpoint_sufficient`, this proves
 
 Comparator also targets `fractional_threshold_eq`. Its solution module
 `Threshold` publicly imports `Solution`. The challenge independently declares
-`SufficientAt`, `sufficientConstants` and `fractionalThreshold`, and the
-configuration lists all three definitions for comparison. The proof modules
+`SufficientAt`, `sufficientConstants` and `fractionalThreshold`, and CI
+compares their bodies with the proof module. They are fixed definitions,
+so Comparator has no definition holes. The proof modules
 contain no placeholders. Lean audits seven declarations. The literature transfer
 to asymptotic integral decompositions and Latin-square completion is not
 formalized here.

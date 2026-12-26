@@ -5,11 +5,7 @@
     "FractionalTripartite.fractional_decomposition",
     "FractionalTripartite.fractional_threshold_eq"
   ],
-  "definition_names": [
-    "FractionalTripartite.SufficientAt",
-    "FractionalTripartite.sufficientConstants",
-    "FractionalTripartite.fractionalThreshold"
-  ],
+  "definition_names": [],
   "permitted_axioms": [
     "propext",
     "Quot.sound",
