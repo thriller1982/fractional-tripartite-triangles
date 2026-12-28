@@ -17,7 +17,7 @@ The [original preprint](https://doi.org/10.5281/zenodo.25649775) and LaTeX sourc
 
 ## Exact fractional threshold
 
-Version 1.2.0 proves that the exact fractional threshold is **3/4**. [Threshold.lean](Lean/Threshold.lean) defines the threshold as the infimum of the constants that suffice for all sufficiently large part sizes. It proves `fractional_threshold_eq` by combining the endpoint result with counterexamples beyond every size cutoff for each smaller constant. The integral transfer and Latin-square corollary remain outside the formalization.
+Version 1.2.0 proves that the exact fractional threshold is **3/4**. [Threshold.lean](Lean/Threshold.lean) defines the threshold as the infimum of the constants that suffice for all sufficiently large part sizes. It proves `fractional_threshold_eq` by combining the endpoint result with counterexamples beyond every size cutoff for each smaller constant. Version 1.2.0 covers the fractional results. The [separate Lean project](https://github.com/thriller1982/asymptotic-daykin-haggkvist) proves the integral transfer application and the asymptotic Daykin–Häggkvist conjecture with positive slack ([Zenodo v1.0.0](https://doi.org/10.5281/zenodo.25702999)).
 
 [Build instructions](Lean/README.md) · [Lean verification](https://github.com/thriller1982/fractional-tripartite-triangles/actions/workflows/verify.yml) · [Palomar preflight](https://github.com/thriller1982/fractional-tripartite-triangles/actions/workflows/palomar-preflight.yml)
 
@@ -26,6 +26,10 @@ Every push and pull request checks the release files, builds the Lean modules an
 ## Rebuild
 
 Run `pdflatex fractional-tripartite-triangles.tex` twice to resolve references.
+
+## Acknowledgements
+
+I thank Ben Barber, Daniela Kühn, Allan Lo, Deryk Osthus and Amelia Taylor (BKLOT) for the transfer theorem and the reduction to partial Latin square completion. I thank Juan Pablo Traverso Gianini for formalizing the tripartite transfer and the Latin square reduction in Lean.
 
 ## Provenance and license
 
